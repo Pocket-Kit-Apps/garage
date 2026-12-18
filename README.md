@@ -11,7 +11,7 @@ There is no build step and no external runtime. Vehicles, service entries, and f
 - Fill-ups with date, odometer, gallons, price, total, and full or partial tank. MPG is full tank to full tank; partials in between count toward the next full tank.
 - Per-vehicle and monthly fuel and maintenance totals, fuel cost per mile, and an all-in cost per mile.
 
-An empty garage can load three editable starters: a 1992 Chevy S-10 4.3L V6, a 2008 Mercury Sable, and a 2020 Subaru WRX. Those records are factory identity only. The Sable and WRX engines are common factory specs. Nothing personal is included.
+An empty garage can load three editable starters: a 2010 Toyota Camry, a 2015 Chevy Silverado, and a 2018 Ford Expedition. Those records are factory identity only. The engines listed are common factory specs. Nothing personal is included.
 
 ## Data
 

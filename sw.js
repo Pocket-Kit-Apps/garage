@@ -1,5 +1,5 @@
 // Scope is this file's directory: /garage/ on GitHub Pages, and the same path locally.
-const CACHE = 'garage-shell-v1';
+const CACHE = 'garage-shell-v2';
 
 const ASSETS = [
   "./",

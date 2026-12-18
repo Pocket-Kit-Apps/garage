@@ -482,7 +482,7 @@ function renderData() {
         ]),
       ])),
       fieldset('Starter vehicles', el('div', { class: 'stack' }, [
-        el('p', { class: 'hint' }, ['Loads a 1992 Chevy S-10 4.3L V6, a 2008 Mercury Sable, and a 2020 Subaru WRX. Engines on the Sable and WRX are common factory specs. No VINs or personal details are included. Vehicles you already have, matched on year, make, and model, are skipped.']),
+        el('p', { class: 'hint' }, ['Loads a 2010 Toyota Camry, a 2015 Chevy Silverado, and a 2018 Ford Expedition. Engines are common factory specs. No VINs or personal details are included. Vehicles you already have, matched on year, make, and model, are skipped.']),
         el('button', { class: 'btn btn-secondary', type: 'button', onclick: listen(loadStarters) }, ['Load starter vehicles']),
       ])),
       el('h2', { class: 'section-title' }, ['About']),
@@ -499,7 +499,7 @@ function emptyGarage() {
   return page({
     kicker: 'Garage',
     title: 'Your garage is empty',
-    lead: 'Add a vehicle, or start with three you can edit: a 1992 Chevy S-10 4.3L V6, a 2008 Mercury Sable, and a 2020 Subaru WRX.',
+    lead: 'Add a vehicle, or start with three you can edit: a 2010 Toyota Camry, a 2015 Chevy Silverado, and a 2018 Ford Expedition.',
     actions: [
       el('button', { class: 'btn btn-primary', type: 'button', onclick: listen(loadStarters) }, ['Load starter vehicles']),
       el('a', { class: 'btn btn-secondary', href: '#/vehicles/new' }, ['Add a vehicle']),

@@ -24,10 +24,10 @@ const TIME = '2026-06-01T00:00:00.000Z';
 function sample() {
   const vehicle = checkVehicle({
     id: 'vehicle01',
-    year: 1992,
+    year: 2015,
     make: 'Chevy',
-    model: 'S-10',
-    engine: '4.3L V6',
+    model: 'Silverado',
+    engine: '5.3L V8',
     nickname: 'Shop truck',
     odometer: 171000,
     notes: 'He said "check the tailgate"',
@@ -149,7 +149,7 @@ describe('JSON backup', () => {
       vehicles: Array.from({ length: LIMITS.vehicles + 1 }, () => ({})),
     }), /up to 100 vehicles/);
 
-    const missingMake = checkVehicle({ id: 'vehicle01', model: 'S-10' });
+    const missingMake = checkVehicle({ id: 'vehicle01', model: 'Silverado' });
     assert.equal(missingMake.ok, false);
     assert.equal(missingMake.errors[0].message, 'Make is required.');
     assert.ok(CATEGORIES.includes('Engine/Exhaust'));
@@ -200,9 +200,9 @@ describe('CSV export', () => {
 describe('starter vehicles', () => {
   it('lists the three shop starters and no personal identifiers', () => {
     assert.deepEqual(STARTER_VEHICLES.map((vehicle) => [vehicle.year, vehicle.make, vehicle.model, vehicle.engine]), [
-      [1992, 'Chevy', 'S-10', '4.3L V6'],
-      [2008, 'Mercury', 'Sable', '3.5L V6'],
-      [2020, 'Subaru', 'WRX', '2.0L turbo boxer'],
+      [2010, 'Toyota', 'Camry', '2.5L I4'],
+      [2015, 'Chevy', 'Silverado', '5.3L V8'],
+      [2018, 'Ford', 'Expedition', '3.5L EcoBoost V6'],
     ]);
     const source = readFileSync(new URL('../js/starters.js', import.meta.url), 'utf8');
     assert.doesNotMatch(source, /\bvin\b/i);

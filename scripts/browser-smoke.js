@@ -67,18 +67,18 @@ try {
   await send('Runtime.enable');
   await send('Network.enable');
   await waitForText('Your garage is empty');
-  await waitForText('1992 Chevy S-10');
-  await waitForText('4.3L V6');
+  await waitForText('2015 Chevy Silverado');
+  await waitForText('5.3L V8');
   await shot('01-empty-desktop');
   await assertNoOverflow('empty desktop');
 
   await clickText('Load starter vehicles');
-  await waitForText('2008 Mercury Sable');
-  await waitForText('2020 Subaru WRX');
+  await waitForText('2010 Toyota Camry');
+  await waitForText('2018 Ford Expedition');
   await shot('02-vehicles');
 
-  await clickText('1992 Chevy S-10', 'a');
-  await waitForText('4.3L V6');
+  await clickText('2015 Chevy Silverado', 'a');
+  await waitForText('5.3L V8');
   await clickText('Edit', 'a');
   await waitForText('Edit vehicle');
   await setField('odometer', '171000');
@@ -112,7 +112,7 @@ try {
 
   await clickText('Log service');
   await waitForText('New service');
-  await chooseOption('vehicleId', 'Sable');
+  await chooseOption('vehicleId', 'Camry');
   await setField('date', '2025-06-01');
   await setField('odometer', '100000');
   await setField('category', 'Brakes');
@@ -153,7 +153,7 @@ try {
   `);
   await clickText('Download JSON');
   const backupText = await evaluate(`window.__blob ? window.__blob.text() : ''`);
-  if (!backupText.includes('"app": "garage"') || !backupText.includes('S-10')) {
+  if (!backupText.includes('"app": "garage"') || !backupText.includes('Silverado')) {
     throw new Error(`JSON export did not contain the garage backup: ${backupText.slice(0, 180)}`);
   }
   await shot('08-data');
@@ -223,7 +223,7 @@ try {
   `);
   await confirmOpen('Replace all garage data?');
   await waitForText('Import Truck');
-  const gone = await evaluate(`document.body.innerText.includes('S-10')`);
+  const gone = await evaluate(`document.body.innerText.includes('Silverado')`);
   if (gone) throw new Error('Starter vehicle was still visible after import');
   await shot('12-imported');
 

@@ -39,10 +39,10 @@ const TIME = '2026-01-01T00:00:00.000Z';
 function vehicle(overrides = {}) {
   const result = checkVehicle({
     id: 'vehicle01',
-    year: 1992,
+    year: 2015,
     make: 'Chevy',
-    model: 'S-10',
-    engine: '4.3L V6',
+    model: 'Silverado',
+    engine: '5.3L V8',
     nickname: '',
     odometer: 171000,
     notes: '',
@@ -209,8 +209,8 @@ describe('spend and fleet totals', () => {
   });
 
   it('reports tank-to-tank MPG and all-in cost per mile for one vehicle', () => {
-    const s10 = vehicle({ id: 'vehicle01', odometer: 171000 });
-    const other = vehicle({ id: 'vehicle02', year: 2008, make: 'Mercury', model: 'Sable', odometer: 100000 });
+    const silverado = vehicle({ id: 'vehicle01', odometer: 171000 });
+    const other = vehicle({ id: 'vehicle02', year: 2010, make: 'Toyota', model: 'Camry', odometer: 100000 });
     const fuel = [
       fill({ id: 'fuel0001', date: '2026-10-01', odometer: 170000, gallons: 15, totalCost: 52.5 }),
       fill({ id: 'fuel0002', date: '2026-11-01', odometer: 170180, gallons: 4, totalCost: 14, fullTank: false }),
@@ -223,7 +223,7 @@ describe('spend and fleet totals', () => {
       { id: 'service02', vehicleId: 'vehicle02', date: '2025-06-01', odometer: 100000, cost: 180 },
     ];
     const stats = fleetStats({
-      vehicles: [s10, other],
+      vehicles: [silverado, other],
       fuel,
       services,
       today: '2026-12-18',
@@ -238,7 +238,7 @@ describe('spend and fleet totals', () => {
     assert.equal(stats.trackedMiles, 1000);
     assert.ok(Math.abs(stats.allInCostPerMile - 0.1475) < 1e-9);
 
-    const combined = fleetStats({ vehicles: [s10, other], fuel, services, today: '2026-12-18' });
+    const combined = fleetStats({ vehicles: [silverado, other], fuel, services, today: '2026-12-18' });
     assert.equal(combined.allMaintenance, 222.5);
     assert.ok(combined.averageMpg < 30);
   });
@@ -269,7 +269,7 @@ describe('reminders', () => {
   it('uses the latest service in each category and describes what is left', () => {
     const vehicles = [
       vehicle({ id: 'vehicle01', odometer: 171000 }),
-      vehicle({ id: 'vehicle02', year: 2008, make: 'Mercury', model: 'Sable', odometer: null }),
+      vehicle({ id: 'vehicle02', year: 2010, make: 'Toyota', model: 'Camry', odometer: null }),
     ];
     const services = [
       service({ id: 'service01', date: '2026-01-01', odometer: 160000, dueMileage: 165000, dueDate: null }),
@@ -302,12 +302,12 @@ describe('reminders', () => {
 describe('vehicle helpers', () => {
   it('names, matches, and orders vehicles without using a nickname as the only identity', () => {
     const named = vehicle({ nickname: 'Shop truck' });
-    assert.equal(vehicleName(named), 'Shop truck · 1992 Chevy S-10');
-    assert.equal(vehicleName(vehicle({ nickname: '  ' })), '1992 Chevy S-10');
-    assert.equal(vehicleKey(vehicle({ make: 'CHEVY' })), vehicleKey({ year: 1992, make: 'chevy', model: 's-10' }));
+    assert.equal(vehicleName(named), 'Shop truck · 2015 Chevy Silverado');
+    assert.equal(vehicleName(vehicle({ nickname: '  ' })), '2015 Chevy Silverado');
+    assert.equal(vehicleKey(vehicle({ make: 'CHEVY' })), vehicleKey({ year: 2015, make: 'chevy', model: 'silverado' }));
     assert.notEqual(vehicleKey(vehicle({ year: 1993 })), vehicleKey(vehicle()));
-    const ordered = [vehicle({ year: 1992 }), vehicle({ id: 'vehicle02', year: 2020, make: 'Subaru', model: 'WRX' })].sort(compareVehicles);
-    assert.equal(ordered[0].model, 'WRX');
+    const ordered = [vehicle({ year: 1992 }), vehicle({ id: 'vehicle02', year: 2018, make: 'Ford', model: 'Expedition' })].sort(compareVehicles);
+    assert.equal(ordered[0].model, 'Expedition');
     assert.equal(nextOdometer(null, 10), 10);
     assert.equal(nextOdometer(20, 10), 20);
     assert.equal(nextOdometer(20, null), 20);
